@@ -1,0 +1,133 @@
+/* sequence.css · portfolio motion layer */
+/* A projected image, a stationary gate and a moving focus mark. */
+.silver-gelatin {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.reel-film .mount-open {isolation:isolate}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .reel-film .mount-open {
+    width:clamp(48px,4.35vw,77px);height:clamp(48px,4.35vw,77px);
+    background:#153fff;box-shadow:0 0 0 1px #ffffff48;
+  }
+  .mount-open::before,.mount-open::after {
+    position:absolute;content:"";border-radius:50%;z-index:-1;pointer-events:none;
+  }
+  .mount-open::before {
+    inset:-8px;
+    background:repeating-conic-gradient(from 2deg,#fff 0deg 1deg,transparent 1deg 9deg);
+    mask:radial-gradient(closest-side,transparent calc(100% - 4px),black calc(100% - 3px));
+    opacity:.92;filter:drop-shadow(0 0 1px #222954);
+    transform:rotate(calc(var(--yaw,0deg) - 45deg)) scale(.72);
+    transition:transform .65s var(--ease);
+  }
+  .mount-open::after {
+    inset:-17px;border:1px solid #fffd;
+    clip-path:polygon(0 0,100% 0,100% 15%,0 15%,0 85%,100% 85%,100% 100%,0 100%);
+    transform:rotate(var(--yaw,0deg)) scale(.74);
+    transition:transform .56s var(--ease);
+  }
+  .mount.front:hover .mount-open::before {transform:rotate(var(--yaw,0deg))}
+  .mount.front:hover .mount-open::after {transform:rotate(calc(var(--yaw,0deg) + 45deg))}
+  .reel-theatre .mount:not(.front):hover .film-light {
+    background:linear-gradient(to right,transparent 18%,#fff5,transparent 82%) no-repeat;
+    opacity:1;animation:mount-skim .69s var(--ease) both;
+  }
+}
+@keyframes mount-skim {from{transform:translateX(-90%)}to{transform:translateX(100%)}}
+.rail-exposure {position:absolute;inset:-14px 0 auto;width:100%;height:29px;pointer-events:none}
+.reel .rail-exposure + .perforations {visibility:hidden}
+.reel-name .set-letter,.case-heading .set-letter,.facts dd .set-letter {
+  display:inline-block;font:inherit;letter-spacing:inherit;transform-origin:center 90%;
+}
+.moving-frames .gate-lift {transform-origin:center}
+@media(prefers-reduced-motion:reduce) {
+  .rail-exposure,.silver-gelatin {display:none}
+  .reel .rail-exposure + .perforations {visibility:visible}
+}
+
+/* The article and the gallery share one print. The paper can move behind
+   the print while its copies are being aligned with the next emulsion. */
+.case-window {
+  overflow:hidden;position:relative;
+  --pull:0px;--sample:0;--next-align:50%;
+  isolation:isolate;
+}
+.case-window::before,.case-window::after {
+  position:absolute;inset:0;z-index:-1;pointer-events:none;content:"";
+}
+.case-window::before {
+  background:var(--preview,none) var(--next-align) 50% / cover;
+  transform:translateX(calc(var(--pull)*.55)) scale(1.12);
+  opacity:var(--sample);
+}
+.case-window::after {
+  z-index:-2;
+  background:var(--blue);
+}
+.case-window>img {display:block;translate:var(--pull) 0}
+.case-window.peeking {background:var(--blue)}
+.case-window.peeking>img {box-shadow:0 0 0 3px #f4f5f3,0 0 0 7px var(--blue)}
+.case-window:not(.held)>img,.case-window:not(.held)::before {
+  transition:translate .52s var(--ease),opacity .32s,transform .49s var(--ease);
+}
+.case-window:not(.held)::before {transform:translateX(calc(var(--pull)*.28)) scale(1.12)}
+.case-window.held::before {transform:scale(1.015)}
+.case-window::before {transform-origin:var(--seam,50%) center}
+.case-dialog[open] .outgoing-page {filter:none;z-index:1}
+.case-dialog .page-proof {animation:sequence-page .61s cubic-bezier(.62,0,.14,1) both}
+.case-dialog .backward .page-proof {animation-name:sequence-back}
+@keyframes sequence-page {
+  from {clip-path:inset(0 0 0 0);transform:none}
+  28% {clip-path:inset(0 3% 0 0);transform:translateX(-2%)}
+  to {clip-path:inset(0 100% 0 0);transform:translateX(-8%)}
+}
+@keyframes sequence-back {
+  from {clip-path:inset(0 0 0 0);transform:none}
+  28% {clip-path:inset(0 0 0 3%);transform:translateX(2%)}
+  to {clip-path:inset(0 0 0 100%);transform:translateX(8%)}
+}
+.case-rush {
+  position:absolute;pointer-events:none;z-index:2;overflow:hidden;
+}
+.case-rush img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  max-width:none;pointer-events:none;
+}
+.case-rush b {
+  position:absolute;inset:0;
+  background:var(--gallery-blue,#173eff);
+}
+.case-dialog .detail-bar {z-index:3}
+.case-dialog .detail-steps section {position:relative}
+.case-dialog .detail-steps section::before {
+  position:absolute;top:-1px;left:0;content:"";height:1px;width:100%;pointer-events:none;
+  background:var(--blue);transform-origin:0 50%;transform:scaleX(0);opacity:0;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .detail-scroll .detail-steps section.developed::before {animation:step-edge 1.17s var(--ease) both}
+  .detail-scroll .detail-steps section.developed h3 {animation:step-press .58s var(--ease) both}
+  .detail-scroll .detail-steps section.developed p {animation:step-press .62s .074s var(--ease) both}
+  .detail-scroll .detail-steps section.developed h3::before {animation:step-count .71s .09s var(--ease) both}
+  .detail-scroll .case-skip svg {transition:translate .32s var(--ease)}
+  .detail-scroll .case-skip:hover svg {animation:step-mark .61s var(--ease)}
+}
+@keyframes step-edge {
+  from {opacity:0;transform:scaleX(0)}
+  45% {opacity:.95;transform:scaleX(1)}
+  to {opacity:0;transform:scaleX(1)}
+}
+@keyframes step-press {
+  from {opacity:.2;transform:translateY(23px)}
+  to {opacity:1;transform:none}
+}
+@keyframes step-count {
+  from {transform:translateY(-.7em);opacity:.28}
+  to {transform:none;opacity:1}
+}
+@keyframes step-mark {
+  45% {translate:0 106%;opacity:0}
+  46% {translate:0 -106%;opacity:0}
+  to {translate:none;opacity:1}
+}
+.case-dialog .case-skip i {height:23px}
+.case-dialog .case-window::after {opacity:var(--sample)}

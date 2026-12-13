@@ -1,0 +1,44 @@
+.portrait .printed { isolation:isolate; }
+.portrait .printed .portrait-press { position:absolute;inset:0;width:100%;height:100%;pointer-events:none }
+.portrait .printed img,.portrait:hover .printed img { transform:none }
+.portrait .printed::before,.portrait .printed::after {border-color:#1c305aa6}
+.portrait .printed::after {border-color:#fff9}
+@media print { .portrait-press {display:none} }
+
+.profile .display .lead-type,.contact .display .lead-type,.contact .display > span {
+  display:inline-block;
+  font-style:normal;
+  transform-origin:50% 92%;
+}
+.contact .display > span {transform-origin:25% 74%}
+.contact .tendon-etch > * {opacity:0}
+.contact .tendon-etch circle {transform-origin:center;transform-box:fill-box}
+.profile .reading-needle {
+  position:absolute;top:calc(var(--elapsed,0)*100%);left:var(--track-x);
+  width:11px;height:1px;transform:translateY(-.5px);background:#1942e9;pointer-events:none;
+}
+.profile .job::after {
+  position:absolute;content:'';height:1px;top:-1px;left:0;right:0;
+  transform:scaleX(0);transform-origin:0 center;
+  background:#1748eb;pointer-events:none;
+}
+.profile .job.reading::after {transform:scaleX(.2)}
+.profile .job-label::before {
+  content:'';width:6px;height:6px;position:absolute;right:calc(100% + .99em);top:50%;
+  background:var(--blue);transform:translateY(-50%) rotate(45deg) scale(0)
+}
+.profile .job.reading .job-label::before {transform:translateY(-50%) rotate(45deg) scale(1)}
+@media (hover:hover) and (pointer:fine) {
+  .profile .job:is(:hover,:focus-within)::after {transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .profile .job::after {transition:transform .81s var(--ease)}
+  .profile .job-label::before {transition:transform .56s var(--ease)}
+  .profile .job:is(.reading,:focus-within) h3 {transition:color .4s}
+}
+@media (prefers-reduced-motion:reduce),(max-width:680px) {
+  .profile .reading-needle {display:none}
+}
+@media (max-width:350px){
+  .profile .job-label::before {display:none}
+}

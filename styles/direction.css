@@ -1,0 +1,223 @@
+/* direction.css · portfolio motion layer */
+
+/* Four full-bleed moving prints form the binding between chapters. */
+.wind {position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero.out-of-view .wind {visibility:hidden}
+.interleaf {height:clamp(196px,min(36svh,25vw),530px);position:relative;overflow:hidden;isolation:isolate;background:#090a0e;contain:paint;pointer-events:none}
+.panorama {--pace:0;--enter:0;--leave:0;--open:1;--base:#06070a;--type:#fff;--ink:#fbfbf8;--width:16.4vw;--side:7vw;--drift:1;position:absolute;inset:0;overflow:hidden;background:var(--base);isolation:isolate}
+.panorama * {pointer-events:none;user-select:none}
+.folio-camera,.folio-shadow,.folio-matte,.folio-mask,.folio-engraving,.folio-still,.folio-burin,.folio-title {position:absolute;inset:0;width:100%;height:100%}
+.folio-camera {overflow:hidden;transform:scale(calc(1.02 + .18 * var(--pace) * var(--pace)))}
+.folio-still {display:block;max-width:none;object-fit:cover;object-position:50% 50%;transform:translate3d(0,calc(-19% * var(--pace)),0) scale(1.43)}
+.folio-title {display:flex;align-items:center;padding:0 var(--side);color:var(--type);transform:translate3d(calc(var(--drift) * var(--pace) * 17vw),calc(var(--pace) * 12%),0)}
+.folio-glyphs {display:flex;align-items:baseline;font:italic 400 var(--width)/1.22 var(--serif);letter-spacing:-.054em;white-space:nowrap;transform:translateY(-.033em);clip-path:inset(-11% -20% -8%)}
+.folio-glyphs i {display:inline-block;font-style:inherit;translate:0 calc((.32 + var(--order)*.12) * (var(--enter) - var(--leave)) * 105%);rotate:calc(1deg * var(--pace) * var(--order))}
+.folio-engraving {overflow:hidden;opacity:.45;transform:translate3d(calc(var(--pace) * 5%),0,0) scale(1.2);color:var(--ink)}
+.folio-burin {stroke-width:.87;stroke-dasharray:2600;stroke-dashoffset:calc(2150 * (1 - var(--open)))}
+.folio-imprint,.folio-stock {position:absolute;display:flex;align-items:center;gap:14px;line-height:1;font-size:clamp(10px,.83vw,17px);color:var(--ink)}
+.folio-imprint {top:12.5%;left:var(--edge)}
+.folio-imprint strong {font:500 1.08em/1 var(--sans);letter-spacing:.14em}
+.folio-imprint b {font-weight:400}
+.folio-imprint i {width:clamp(18px,3.2vw,54px);height:1px;background:currentColor;transform-origin:0 50%;scale:var(--open) 1}
+.folio-stock {bottom:12.5%;right:var(--edge)}
+.folio-stock .mono {font-size:inherit}
+.folio-stock i {width:4.5vw;height:9px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 5px);background-position:calc(var(--pace) * 24px) 0}
+.folio-fiducial {width:11px;height:11px;transform:rotate(calc(var(--pace) * 120deg));background:linear-gradient(currentColor,currentColor) 50% 0/1px 100% no-repeat,linear-gradient(currentColor,currentColor) 50% 50% /100% 1px no-repeat}
+.folio-measure {position:absolute;inset:12% var(--edge);color:var(--ink);opacity:.9}
+.folio-measure i {display:block;width:18px;height:18px;position:absolute;top:0;right:0;border:1px solid currentColor;border-width:1px 1px 0 0}
+.folio-measure i:nth-child(2){inset:auto auto 0 0;transform:rotate(180deg)}
+.folio-measure i:nth-child(n+3){display:none}
+.scene-work {--base:#03179a;--width:min(15.5vw,24svh);--side:13.5vw}
+.scene-work .folio-camera {mix-blend-mode:screen}
+.scene-work .folio-still {object-position:50% 43%;transform-origin:78% 50%;transform:translate3d(calc(-1.2% - 8% * var(--pace)),calc(3% - 23% * var(--pace)),0) scale(1.06);filter:contrast(1.13) saturate(.86)}
+.scene-work .folio-shadow {background:linear-gradient(91deg,#00118c 0%,#001d9e9c 22%,transparent 57%)}
+.scene-work .folio-engraving {opacity:.4}
+.scene-study {--side:0;--width:min(17vw,27svh);--drift:-1;--ink:#fff}
+.scene-study .folio-still {object-position:50% 56%;transform:translate3d(0,calc(-15% * var(--pace)),0) scale(1.3)}
+.scene-study .folio-matte {clip-path:polygon(0 0,calc(55% - 87% * var(--pace)) 0,calc(45% - 87% * var(--pace)) 100%,0 100%);background:white}
+.scene-study .folio-matte .folio-still {object-position:50% 48%}
+.scene-study .folio-title {justify-content:center;mix-blend-mode:difference}
+.scene-study .folio-shadow {background:linear-gradient(110deg,#04081961,transparent 26%,transparent 52%,#09112c76)}
+.scene-study .folio-engraving {color:#1d4adc;opacity:.77}
+.scene-study .folio-imprint,.scene-study .folio-measure {mix-blend-mode:difference}
+.scene-profile {--base:#b7b2ac;--width:min(18.4vw,26svh);--side:0;--ink:#121414;--type:#fdfdf6}
+.scene-profile .folio-still {filter:grayscale(1);object-position:50% 46%;transform:translateY(calc(var(--pace) * 12%)) scale(1.25)}
+.folio-mask {clip-path:polygon(0 0,calc(50% + 44% * var(--pace)) 0,calc(50% + 26% * var(--pace)) 100%,0 100%);background:#1147f8}
+.folio-mask .folio-still {mix-blend-mode:screen;filter:grayscale(1) contrast(1.18) invert(1)}
+.scene-profile .folio-engraving {color:#fff;opacity:.4}
+.scene-profile .folio-title {justify-content:center;text-shadow:0 .03em .18em #0003}
+.scene-profile .folio-imprint,.scene-profile .folio-stock,.scene-profile .folio-measure {color:#fff}
+.scene-contact {--width:min(17.4vw,26svh);--base:#06070c;--drift:-1;--side:10vw}
+.scene-contact .folio-camera {mix-blend-mode:screen}
+.scene-contact .folio-still {width:63%;transform-origin:50% 60%;object-position:48% 41%;transform:translate3d(-14%,calc(-16% * var(--pace)),0) rotate(calc(-12deg * var(--pace))) scale(1.38);mask-image:linear-gradient(90deg,black 55%,transparent)}
+.scene-contact .folio-engraving {color:#3461ff;opacity:.91}
+.scene-contact .folio-title {justify-content:flex-end}
+.scene-home .folio-title {mix-blend-mode:difference}
+.scene-home .folio-engraving {color:#3468ff}
+.scene-home .folio-still {object-position:55% 50%}
+html .chapter-sheet.cinematic {animation:none;clip-path:none;transform-origin:50% 55%;background:#06070b}
+html .chapter-sheet.cinematic::after {display:none}
+.cut-stage,.cut-underlay,.cut-frame,.cut-wire {position:fixed;inset:0;z-index:121;pointer-events:none;overflow:hidden;contain:strict}
+.cut-underlay {background:#163ffa}
+.cut-frame {z-index:122}
+.cut-wire {z-index:123;background:#f3f5ff}
+.entire {--width:min(22.4vw,44vh)}
+.entire .folio-measure {inset:var(--edge)}
+.entire .folio-imprint {top:var(--edge);font-size:clamp(13px,1.13vw,22px)}
+.entire .folio-stock {bottom:var(--edge)}
+.entire .folio-measure i {width:32px;height:32px}
+.entire .folio-engraving {opacity:.64}
+.entire .folio-camera {will-change:transform}
+.entire .folio-still {transform:scale(1.1)}
+.entire.scene-work .folio-still {object-position:80% 48%;transform:scale(1.03)}
+.entire.scene-profile .folio-glyphs {mix-blend-mode:difference}
+.entire.scene-contact .folio-still {mask-image:linear-gradient(90deg,#000 47%,transparent 95%)}
+@media(max-aspect-ratio:1/1) {
+  .interleaf {height:clamp(180px,42vw,350px)}
+  .panorama {--width:22vw}
+  .scene-work,.scene-contact {--width:20vw}
+  .entire {--width:31vw}
+  .entire.scene-work .folio-title,.entire.scene-contact .folio-title {justify-content:center;padding:0}
+  .entire.scene-work .folio-still {object-position:81% 50%}
+  .entire.scene-work .folio-shadow {background:linear-gradient(0deg,#0619aad4,transparent 67%)}
+  .entire.scene-study .folio-still {object-position:50%}
+  .entire.scene-contact .folio-still {width:125%}
+  .entire .folio-measure {inset:10% var(--edge)}
+  .entire .folio-imprint {top:10%}
+  .entire .folio-stock {bottom:10%}
+  .entire .folio-title {align-items:flex-end;padding-bottom:25svh!important}
+  .folio-measure i {width:12px;height:12px}
+  .folio-stock {gap:8px}
+}
+@media(prefers-reduced-motion:reduce),(max-height:370px){.interleaf{display:none}}
+
+.scene-profile .folio-title {mix-blend-mode:difference;color:#fbfbff;text-shadow:none}
+.entire.scene-profile .folio-glyphs {mix-blend-mode:normal}
+.scene-study .folio-imprint,.scene-profile .folio-imprint {mix-blend-mode:difference}
+.scene-work .folio-shadow {background:linear-gradient(90deg,#031792 0%,#001b9ee0 25%,#00178265 43%,transparent 68%)}
+.entire.scene-work .folio-camera {transform-origin:93% 44%}
+.entire.scene-work .folio-title {padding-left:7vw}
+.entire.scene-work {--width:min(20vw,42vh)}
+.scene-home .folio-still {object-position:59% 46%}
+@media (max-aspect-ratio:1/1) {
+  .entire.scene-work {--width:31vw}
+  .entire.scene-work .folio-still {object-position:96% 50%;transform-origin:95% 50%}
+  .entire.scene-work .folio-shadow {background:linear-gradient(0deg,#060f92de,transparent 68%)}
+  .entire.scene-home .folio-still {object-position:47% 46%}
+  .scene-profile .folio-title {mix-blend-mode:difference}
+  .entire.scene-contact .folio-title {padding-bottom:18svh!important}
+}
+@media (min-aspect-ratio:2/1){
+ .scene-work .folio-still {object-position:50% 39%}
+}
+.nav-type i {font-style:normal}
+/* 林令军 · The three glyphs share a 1140-unit line. The last stroke
+   descends past the writing line, beside the role rather than over it. */
+#hero-title {position:relative;display:flex;width:3.34em;height:1.36em;margin:.095em 0 .32em -.018em}
+#hero-title > span {position:relative;min-width:0}
+#hero-title > span:nth-child(1) {flex:544}
+#hero-title > span:nth-child(2) {flex:285}
+#hero-title > span:nth-child(3) {flex:311}
+#hero-title b {position:absolute;inset:0;pointer-events:none;font:inherit;color:transparent;forced-color-adjust:none}
+#hero-title b::selection {color:transparent;background:#396fff52}
+#hero-title g path:first-child {fill-rule:evenodd;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+#hero-title svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:currentColor;pointer-events:none}
+.hero.ink-mode:not(.splitting) #hero-title {color:#251865}
+@media (min-width:681px) and (max-width:1290px) {
+  #hero-title {margin-bottom:.36em}
+}
+@media (min-width:681px) and (max-width:1100px) and (max-aspect-ratio:9/10),
+       (min-width:681px) and (max-width:740px) and (min-height:741px) {
+  #hero-title {font-size:min(13.5vw,9.3svh);width:3.26em;height:1.29em;margin:.07em 0 .34em}
+}
+@media(max-width:680px) and (min-height:481px) {
+  #hero-title {
+    width:max(205px,3.47em,min(52vw,242px));height:max(1.37em,min(20vw,14svh,90px));
+    margin:.07em 0 .28em;
+  }
+}
+@media (min-width:426px) and (max-width:680px) and (min-height:661px) and (max-height:820px) {
+  #hero-title {height:1.23em;margin:.04em 0 .17em}
+}
+@media (orientation:landscape) and (max-height:600px), (max-height:480px) {
+  #hero-title {width:max(3.34em,min(179px,46vw));margin:.05em 0 .25em}
+}
+@media(prefers-reduced-motion:no-preference) {
+  /* Typeset the two faces of each letter on one rotating baseline. */
+  .nav-type {display:inline-flex;overflow:hidden;line-height:1.48em;vertical-align:middle;padding-inline:1px;margin-inline:-1px}
+  .nav-type i {position:relative;font-style:normal;transition:transform .52s var(--ease);transition-delay:calc(var(--n) * 28ms)}
+  .nav-type i::after {content:attr(data-letter);position:absolute;inset:100% auto auto 0}
+  :is(.desktop-links a,.jump,.hero-actions .underlink):is(:hover,:focus-visible) .nav-type i {transform:translateY(-100%)}
+  .desktop-links a::after {background:var(--blue)}
+  .desktop-links a::before {transition:transform .37s var(--ease),box-shadow .4s}
+  .desktop-links a:hover::before {transform:scale(1.5) rotate(135deg);box-shadow:0 0 12px #2857ffcc}
+  .hero:not(.arrival) h1 span {transform-origin:0 60%;translate:calc(-20% * var(--departure) * var(--type-order)) calc(-34% * var(--departure) * var(--type-order));transition:color .45s var(--ease)}
+  .hero h1 span:nth-child(1){--type-order:3}
+  .hero h1 span:nth-child(2){--type-order:2}
+  .hero h1 span:nth-child(3){--type-order:1}
+  .hero .jump-icon::before {content:"";position:absolute;inset:-11px;border:1px dashed currentColor;opacity:.26;border-radius:50%;mask-image:conic-gradient(#000 76deg,transparent 76deg 190deg,#000 190deg 250deg, transparent 250deg);animation:sweep 14s linear infinite}
+  .hero .jump:is(:hover,:focus-visible) .jump-icon::before {opacity:.9;color:var(--blue);scale:1.15}
+  .hero .jump-icon {transition:background .37s,transform .48s var(--ease),translate .59s var(--ease)}
+  .hero.out-of-view .jump-icon::before {animation-play-state:paused}
+  .hero.splitting .jump-icon::before {animation-play-state:paused}
+  .hero .folio-negative {position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;z-index:2;mix-blend-mode:screen;mask-image:linear-gradient(to right,transparent 2%,#000 26%,#000 98%,transparent)}
+  .hero.has-negative .orbits {opacity:.22;animation:none;transition:opacity .61s}
+  .js .hero.has-negative .dove {animation:none;opacity:.10}
+  .hero.has-negative .readings,.hero.has-negative :is(.figure-id,.coord,.glint) {opacity:.15}
+  .js .hero.develop-negative .dove {animation:print-positive .81s var(--ease) both}
+  .hero.develop-negative .orbits {animation:lock-in .91s var(--ease) both}
+  .hero.develop-negative .readings {animation:materialize .72s var(--ease) both}
+  .hero.develop-negative .lead-lines path {animation:scribe 1s .14s var(--ease) both}
+  .hero.has-negative .first-exposure {opacity:.47}
+  .js .arrival #hero-title > span {animation:none}
+  .js .arrival #hero-title g {mask:var(--trace)}
+  .js .arrival #hero-title mask path {
+    fill:none;stroke:white;stroke-width:40;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:102 114;
+    animation:sign-stroke var(--time) cubic-bezier(.28,.08,.37,.92) var(--at) both;
+  }
+  @keyframes sign-stroke {from{stroke-dashoffset:108}to{stroke-dashoffset:0}}
+  .js .arrival .hero-role {animation:line-develop .88s .23s var(--ease) both}
+  .js .arrival .hero-intro {animation:line-develop .86s .33s var(--ease) both}
+  @keyframes line-develop {from{translate:0 20px;clip-path:inset(90% 100% 0 0)}to{translate:0 0;clip-path:inset(-8%)}}
+  @keyframes print-positive {
+    0%{scale:1.03;opacity:.12;clip-path:polygon(0 0,19% 0,5% 100%,0 100%)}
+    52%{opacity:.92}
+    100%{scale:1;opacity:1;clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}
+  }
+}
+@media(max-width:680px) {
+  .hero .jump-icon::before {inset:-7px}
+}
+
+.negative-ink {stroke:#699aff;opacity:.68;fill:none;stroke-linecap:round;stroke-width:1.71}
+.negative-ink path {stroke-dasharray:.41 1.17;stroke-dashoffset:1;opacity:0}
+.hero.diagram .negative-ink {stroke:#063ad9}
+.hero.splitting .negative-ink {visibility:hidden}
+@media(prefers-reduced-motion:no-preference) {
+  .probe::before {content:"";position:absolute;inset:-5px;border-radius:50%;background:repeating-conic-gradient(white 0 .68deg,transparent .72deg 5deg);mask-image:radial-gradient(closest-side,transparent calc(100% - 5px),black calc(100% - 5px));animation:sweep 21s linear infinite}
+  .drag-mark::after {content:"";position:absolute;inset:-12px;border:1px dashed #80adff;border-radius:50%;animation:sweep 7s linear infinite}
+}
+@media (max-width:680px) {
+ .scene-work:not(.entire) .folio-title {padding-left:8.5vw}
+ .scene-profile:not(.entire) .folio-title {transform:translate3d(calc(var(--pace) * 20vw),0,0)}
+}
+@media (max-height:600px) {
+ .folio-imprint {left:3.5vw;top:9%}
+}
+
+/* Keep text motion on its local plane. It must not move the browser's
+   anchor when the visitor arrives by chapter, history or a direct URL. */
+main > [data-section], .interleaf {overflow-anchor:none}
+.chapter-turn {overflow-anchor:none}
+html .chapter-sheet.cinematic {opacity:0;pointer-events:none}
+
+/* Pass directly from the chosen index row to its chapter. */
+@media(max-width:850px) {
+  .holding-menu .site-nav {color:var(--white);--nav-muted:#fff6}
+  .holding-menu .site-nav::before,.holding-menu .site-nav .nav-progress {opacity:0}
+  .holding-menu .mobile-menu.visible a {transition:opacity .22s, transform .33s var(--ease)}
+  .holding-menu .mobile-menu.visible a:not(.entering) {opacity:.28;transform:translateX(-7px)}
+  .holding-menu .mobile-menu.visible .entering {color:#afc4ff;transform:translateX(7px)}
+  .holding-menu .mobile-menu.visible .entering .menu-print {scale:1.31;transform-origin:100% 50%;transition:scale .32s var(--ease)}
+}

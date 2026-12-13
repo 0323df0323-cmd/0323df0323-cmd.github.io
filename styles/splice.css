@@ -1,0 +1,201 @@
+/* splice.css · portfolio motion layer */
+
+/* The three selectors play the original source at the same magnification.
+   They stay on a still while keyboard focus is elsewhere. */
+.shot-list button {align-items:center}
+.shot-list .rush-print {
+  width:clamp(68px,6.5vw,131px); aspect-ratio:1536/656;
+  display:block; overflow:hidden; pointer-events:none; flex:none;
+  background-color:#08090c; background-size:900% 800%; background-repeat:no-repeat;
+  box-shadow:0 0 0 1px #d9e1ff52;
+  opacity:.68; position:relative;
+  transition:opacity .4s, box-shadow .3s, transform .48s var(--ease);
+}
+.shot-list [aria-pressed=true] .rush-print,
+.shot-list button:is(:hover,:focus-visible) .rush-print {opacity:1;box-shadow:0 0 0 1px #acc2ff94}
+.rush-print::after {
+  content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;
+  transform-origin:0 0;transform:scaleX(var(--print-at,0));opacity:0;background:#93b4ff;
+}
+.rush-print.running::after {opacity:1}
+@media(min-width:920px) {
+  .study-heading .shot-list {gap:clamp(19px,2.7vw,56px)}
+  .study-heading .shot-list button {gap:clamp(7px,.71vw,16px);padding:0 0 12px}
+  .shot-list .rush-print {margin-right:.2vw}
+}
+@media(max-width:919px) {
+  .shot-list .rush-print {width:6.7vw}
+  .shot-list button {gap:7px}
+}
+@media(max-width:680px) {
+  .shot-list .rush-print {width:min(11.7vw,66px)}
+  .study-heading .shot-list button {gap:6px}
+  .study-heading .shot-list button span {font-size:10px}
+}
+@media(max-width:359px), (max-height:500px) { .shot-list .rush-print {display:none} }
+
+/* Previous and next actual source frames fold out from the hover proof. */
+.frame-preview .proof-wing {
+  position:absolute; top:8%;width:70%;height:auto;
+  pointer-events:none;z-index:-1;opacity:0;
+  border:1px solid #919fbcaa;
+  box-shadow:0 3px 22px #0008;
+  transform:translateX(var(--swing)) scale(.75);
+  transition:transform .36s var(--ease), opacity .22s;
+}
+.proof-wing.earlier {right:102%;--swing:32%}
+.proof-wing.later {left:102%;--swing:-32%}
+.frame-preview.shown .proof-wing {transform:none; opacity:.82}
+
+/* The cut is a miniature film transport. A perforated strip of real
+   exposures runs through the gate between the two keyframes. */
+.screen .shot-gate.splice {
+  background:#03050c; animation:none; container-type:inline-size;
+  overflow:hidden;
+}
+.screen .shot-gate.splice::after {
+  inset:0; background:transparent; height:100%;box-shadow:none;
+  border:solid #6692ff; border-width:0 1px;
+  opacity:.2;
+}
+.splice-reel,.splice-print {position:absolute;inset:0}
+.splice-reel {
+  transform-origin:50% 50%;
+  --holes:radial-gradient(ellipse closest-side,#96b4ff 74%,transparent 90%) 0 0 / 3.4cqw 1.9cqw repeat-x;
+  --leader:repeating-linear-gradient(to right,#a4bdffbd 0 1px,transparent 1px 1.7cqw);
+}
+.splice-print {
+  inset:0 auto 0 calc(104% * var(--slot)); width:100%;
+  outline:1px solid #7a96ff82;
+  background:#06070a;
+}
+.splice-print::before,.splice-print::after {
+  content:"";position:absolute;top:-11%;width:104%;height:2.4cqw;left:-2%;
+  background:var(--holes);opacity:.51;
+}
+.splice-print::after {top:auto; bottom:-11%}
+.splice-print img {width:100%;height:100%;object-fit:contain}
+.splice-print small {
+  position:absolute;inset:calc(100% + 6.5cqw) auto auto 0;
+  display:flex;align-items:center;gap:1.4cqw;
+  font:400 2.5cqw/1 var(--mono);letter-spacing:.07em;
+  white-space:nowrap;color:#d5e1ff;
+}
+.splice-print small::before {content:"";display:inline-block;width:1.3cqw;height:1.3cqw;background:#477aff;rotate:45deg}
+.splice-print small::after {content:"";display:block;width:21cqw;height:1.4cqw;background:var(--leader)}
+.splice-cross {
+  position:absolute;pointer-events:none;z-index:2;
+  inset:0;
+  background:linear-gradient(#85aeff,#85aeff) 50% 0 / 1px 12% no-repeat,
+    linear-gradient(#85aeff,#85aeff) 50% 100% / 1px 12% no-repeat;
+}
+.splice-cross::before {
+  content:"";position:absolute;top:0;left:50%;translate:-50% 0;
+  width:2cqw;height:1.2cqw;clip-path:polygon(0 0,100% 0,50% 100%);background:#6b92ff;
+}
+.study .study-note.change {animation:none}
+@media(prefers-reduced-motion:no-preference) {
+  .shot-list button:is(:hover,:focus-visible) .rush-print {transform:translateY(-2px) scale(1.075)}
+  .study .viewer .film-rail {transform-origin:50% 0}
+  .study .changing-shot .film-rail {animation:rail-expose .6s var(--ease)}
+  @keyframes rail-expose {
+    from {opacity:.45;clip-path:inset(0 50%)}
+    to {opacity:.86;clip-path:inset(0)}
+  }
+  .viewer.cut-lines #analysis-ink.is-drawn {animation:reveal-track .27s ease-out .45s backwards}
+  .viewer.cut-lines #analysis-ink.is-drawn .ink-line {animation-delay:.51s;animation-fill-mode:backwards}
+  @keyframes reveal-track {from {opacity:0}}
+  .viewer.ink-on #analysis-ink.is-drawn .ink-line {animation-timing-function:cubic-bezier(.27,.65,.2,1)}
+  .study .study-note.change .note-number {animation:note-platen .44s var(--ease) both}
+  .study .study-note.change h3 {animation:note-platen .63s var(--ease) 75ms both}
+  .study .study-note.change p {animation:note-platen .56s var(--ease) 132ms both}
+  .study .study-note.change .reset-frame .mono {animation:note-platen .49s var(--ease) .145s both}
+  @keyframes note-platen {
+    from {clip-path:inset(0 0 95% 0);opacity:.04;transform:translateY(1.2em)}
+    to {clip-path:inset(-.2em);opacity:1;transform:none}
+  }
+}
+
+/* The reading surface darkens around the two prints while they separate.
+   All visible controls are the real controls throughout the move. */
+.compare-dialog.pair-projector[open],
+.compare-dialog.pair-projector[open].out,
+.compare-dialog.pair-projector[open]::backdrop,
+.compare-dialog.pair-projector[open].out::backdrop { animation:none }
+.compare-dialog.pair-projector[open]::backdrop {background:transparent}
+.compare-dialog.pair-projector.opening-prints {background:transparent;isolation:isolate}
+.print-underlay {
+  position:fixed; inset:0; z-index:-1;
+  background:radial-gradient(ellipse at 39% 37%,#161b2c 0%,#080a10 52%,#050608 100%);
+  pointer-events:none;
+}
+.pair-projector .compare-image {isolation:isolate}
+.pair-projector .compare-stage.appear { animation:none }
+.pair-projector .compare-options [role=group] {position:relative;isolation:isolate}
+.pair-projector .compare-options [role=group]::before {
+  content:"";position:absolute;inset:2px auto 2px 0;width:var(--chosen-width);
+  transform:translateX(var(--chosen-left));z-index:-1;background:var(--white);
+}
+.pair-projector .compare-options [data-mode][aria-pressed=true] {background:transparent}
+@media(prefers-reduced-motion:no-preference) {
+  .pair-projector .compare-options [role=group]::before {
+    transition:width .42s var(--ease), transform .42s var(--ease);
+  }
+  .pair-projector .compare-options [data-mode] {transition:color .28s}
+  .compare-stage.marked .compare-image .ink-line {
+    animation:guide-in .64s var(--ease) both;
+  }
+  .compare-stage.marked.new-pair .compare-image .ink-line {
+    animation-delay:.39s;
+  }
+  .compare-stage .compare-image .ink-dot {transform-box:fill-box;transform-origin:50% 50%}
+  .compare-stage.marked .compare-image .ink-dot {animation:print-dot .43s var(--ease) .25s backwards}
+  .compare-stage.marked.new-pair .compare-image .ink-dot {animation-delay:.59s}
+  @keyframes print-dot {from {transform:scale(.15);opacity:0}}
+  .pair-projector .compare-stage.locked .print-loupe::before {transform:rotate(24deg)}
+  .pair-projector .print-loupe::before {transition:transform .5s var(--ease)}
+  .pair-projector .compare-slider .divider span {transition:scale .28s var(--ease), color .24s, background .23s}
+  .pair-projector .compare-slider .divider span::after {
+    content:"";position:absolute;inset:-7px;border:1px solid #abcaff; border-radius:50%;
+    transform:scale(.74);opacity:0;transition:opacity .3s, transform .32s var(--ease);
+  }
+  .pair-projector .comparing .compare-slider .divider span::after {opacity:.8;transform:none}
+}
+
+/* A transient ruler spans only the frames the reader has jogged. */
+.shuttle-ruler {
+  position:absolute;left:min(var(--start-jog),var(--pos));right:calc(100% - max(var(--start-jog),var(--pos)));
+  height:4px;bottom:8px;pointer-events:none;opacity:0;transition:opacity .28s;
+  background:#80a2ff;
+}
+.shuttle-time {
+  position:absolute; z-index:2; pointer-events:none;
+  top:clamp(6px,1vw,18px); left:50%; translate:-50% 0; opacity:0;
+  padding:7px 12px; background:#060917db; color:#e0ebff;
+  font-size:clamp(10px,.83vw,15px);letter-spacing:.075em;
+  line-height:1.25;white-space:pre;border-top:1px solid #80aaff;
+  transition:opacity .24s, transform .37s var(--ease);
+  transform:translateY(-12px);
+}
+.viewer.jogging .shuttle-time,.viewer.jogging .shuttle-ruler {opacity:1;transform:none;transition-delay:0s;transition-duration:.14s}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #viewer .screen-play::before,#viewer .screen-play::after {
+    position:absolute;top:var(--film-y,50%);left:var(--film-x,50%);translate:-50% -50%;
+    pointer-events:none;
+  }
+  #viewer .screen-play::before {
+    width:clamp(44px,4.3vw,74px);background:#1649ecd6;
+    border-color:#ccd7ff80;
+  }
+  #viewer .screen-play:hover::after {margin-left:2px}
+  #viewer.playing .screen-play:hover::after {margin-left:0}
+  #viewer .screen-play:not(.aimed)::before,#viewer .screen-play:not(.aimed)::after {
+    transform:scale(.82);opacity:0;
+  }
+  #viewer:not(.jogging) .screen-play.aimed {cursor:none}
+}
+@media(max-width:680px) { .frame-preview .proof-wing {display:none} }
+@media(prefers-reduced-motion:reduce) {
+  .shuttle-time {transform:none}
+  .frame-preview .proof-wing {display:none}
+}

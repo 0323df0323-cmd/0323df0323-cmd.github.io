@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="林令军的个人作品与履历。AI 视频美学评测、评测体系建设、训练数据筛选、视频生成与逐帧分析。">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>林令军 · AI 视频美学评测 — Lingjun Lin</title>
+  <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/art/flight.webp" fetchpriority="high">
+  <script>
+    // Decide once per document. Returning to the top inside the page has
+    // its own chapter cut. Never hide a deep link or a restored history entry.
+    if ((!location.hash || location.hash==='#home') &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        performance.getEntriesByType('navigation')[0]?.type!=='back_forward') {
+      const root=document.documentElement;
+      root.classList.add('first-light');
+      // Even a missing script or a stalled decoder must leave a usable page.
+      setTimeout(()=>{
+        if(root.classList.contains('first-light')){
+          root.classList.remove('first-light');
+          document.dispatchEvent(new Event('folio:opening'));
+        }
+      },4600);
+    }
+  </script>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/flight.css">
+  <link rel="stylesheet" href="styles/chapters.css">
+  <link rel="stylesheet" href="styles/exhibits.css">
+  <link rel="stylesheet" href="styles/study.css">
+  <link rel="stylesheet" href="styles/compare.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+  <link rel="stylesheet" href="styles/motion.css">
+  <link rel="stylesheet" href="styles/signal.css">
+  <link rel="stylesheet" href="styles/sequence.css">
+  <link rel="stylesheet" href="styles/splice.css">
+  <link rel="stylesheet" href="styles/impression.css">
+  <link rel="stylesheet" href="styles/direction.css">
+  <link rel="stylesheet" href="styles/prelude.css">
+  <link rel="stylesheet" href="styles/films.css">
+  <script src="scripts/cases.js" defer></script>
+  <script src="scripts/site.js" defer></script>
+  <script src="scripts/prelude.js" defer></script>
+  <script src="scripts/fold.js" defer></script>
+  <script src="scripts/wing.js" defer></script>
+  <script src="scripts/flight.js" defer></script>
+  <script src="scripts/turntable.js" defer></script>
+  <script src="scripts/judgement.js" defer></script>
+  <script src="scripts/exhibits.js" defer></script>
+  <script src="scripts/reel.js" defer></script>
+  <script src="scripts/projects.js" defer></script>
+  <script src="scripts/frames.js" defer></script>
+  <script src="scripts/compare.js" defer></script>
+  <script src="scripts/study.js" defer></script>
+  <script src="scripts/sound.js" defer></script>
+  <script src="scripts/signal.js" defer></script>
+  <script src="scripts/impression.js" defer></script>
+  <script src="scripts/direction.js" defer></script>
+  <script src="scripts/films.js" defer></script>
+  <script src="scripts/paper.js" defer></script>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 80 51"><path d="M3 13.2 25.7 20 29 27.5 10.4 19.6zM12.5 23l17.2 6.9 3.3 7-14.1-8.7zM22 34l11.5 5.2L37.4 48 29 41.6zM77 13.2 54.3 20 51 27.5l18.6-7.9zM67.5 23l-17.2 6.9-3.3 7 14.1-8.7zM58 34l-11.5 5.2-3.9 8.8 8.4-6.4zM40 14l7.2 10.6L40 42.8l-7.2-18.2z" fill="currentColor"/><ellipse cx="40" cy="8.9" rx="17" ry="3.6" fill="none" stroke="currentColor" stroke-width="2.1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M2.5 12h18.7m-7.8-8 8 8-8 8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 2v17m-7-7 7 7 7-7M4 22h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5M6 12h12M12 6v12"/><circle cx="12" cy="12" r="4.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M4 15H2V2h13v2M8 8h13v13H8z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.8 20 12 6 20.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.75 4v16M16.25 4v16" stroke-width="3.6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 10.2 7L5 19ZM18.5 4v16"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><path d="M8.5 3H3v5.5M15.5 3H21v5.5m-12.5 12.5H3v-5.5m12.5 5.5H21v-5.5"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M8 2v6H2m14-6v6h6M8 22v-6H2m14 6v-6h6"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3.5 3.5v6h6m-6 0A8.8 8.8 0 1 1 4.8 17"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M9.4 5H2v14h7.4M14.6 5H22v14h-7.4M12 2v20"/></symbol>
+  <symbol id="i-star" viewBox="0 0 30 30"><path d="M15 0C16 12 18 14 30 15 18 16 16 18 15 30 14 18 12 16 0 15 12 14 14 12 15 0Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<div id="prelude" hidden>
+  <canvas aria-hidden="true"></canvas>
+  <div class="prelude-type" aria-hidden="true">
+    <div class="prelude-sign"><svg viewBox="0 0 80 51"><use href="#i-mark"/></svg><i>Lingjun Lin</i></div>
+    <div class="prelude-time"><i></i><span>00:00:00</span></div>
+    <div class="prelude-number"><b>00</b><i>%</i></div>
+    <div class="prelude-caption"><i></i>FLIGHT STUDY<span>/</span>01</div>
+  </div>
+  <button type="button" class="skip-prelude" aria-label="跳过开场">跳过<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</div>
+<a class="skip" href="#work">跳到项目内容<svg aria-hidden="true" class="icon south"><use href="#i-arrow"/></svg></a>
+<header class="site-nav" id="navigation">
+  <div class="nav-inner">
+    <a class="identity" href="#home" aria-label="LLJ 林令军，回到首页">
+      <svg class="badge" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span>LLJ</span>
+    </a>
+    <nav class="desktop-links" aria-label="主导航">
+      <a href="#work">精选项目</a>
+      <a href="#study">逐帧手记</a>
+      <a href="#profile">个人经历</a>
+      <a href="#contact">联系我</a>
+    </nav>
+    <div class="toolbar">
+      <a class="download" href="output/pdf/lingjun-lin.pdf" download="林令军-AI视频美学评测.pdf">
+        <span><span class="download-text">下载</span>简历</span>
+        <svg class="icon"><use href="#i-down"/></svg>
+      </a>
+      <button class="sound" type="button" aria-label="开启声音" aria-pressed="false" data-hover="开启声音">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开导航">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-progress" aria-hidden="true"></div>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav aria-label="移动端导航">
+    <a href="#home"><span>01</span>首页<i>Overview</i></a>
+    <a href="#work"><span>02</span>精选项目<i>Projects</i></a>
+    <a href="#study"><span>03</span>逐帧手记<i>Frame notes</i></a>
+    <a href="#profile"><span>04</span>个人经历<i>Profile</i></a>
+    <a href="#contact"><span>05</span>联系我<i>Contact</i></a>
+  </nav>
+</div>
+
+<main>
+  <section class="hero dark" id="home" aria-labelledby="hero-title" data-section="01">
+    <div class="hero-stage">
+      <div class="hero-light" aria-hidden="true"></div>
+      <div class="blue-grid" aria-hidden="true"></div>
+      <canvas id="air" class="air-field" aria-hidden="true"></canvas>
+      <div class="flight-stage" id="flight-stage" aria-hidden="true">
+        <svg class="orbits" viewBox="0 0 1536 1024" fill="none">
+            <g class="orb-guide">
+              <circle cx="823" cy="499" r="465" stroke-dasharray="2 7"/>
+              <circle cx="823" cy="499" r="388"/>
+              <circle cx="823" cy="499" r="380" stroke-dasharray="1 15"/>
+              <path d="M41 655H1448M823 10v990" opacity=".55" stroke-dasharray="2 8"/>
+              <path d="M322 110H1368M322 915H1368M315 142V899M1236 140V915" opacity=".30" stroke-dasharray="1 14"/>
+              <g class="compass-ticks"></g>
+            </g>
+            <g class="orb-blue">
+              <path d="M435 499A388 388 0 0 1 823 111M1288 499A465 465 0 0 1 979 937"/>
+              <path d="M429 431A400 400 0 0 1 486 284" opacity=".5"/>
+            </g>
+            <g class="tilt-ring">
+              <ellipse cx="830" cy="493" rx="778" ry="129" transform="rotate(-23 830 493)" class="orb-guide"/>
+              <path class="orb-blue" stroke-dasharray="1 15" stroke-linecap="round" stroke-width="3" d="M142 799Q397 832 885 586"/>
+            </g>
+        </svg>
+        <img src="assets/art/flight.webp" class="dove" width="1536" height="1024" alt="" fetchpriority="high" draggable="false">
+        <div class="flight-object">
+          <svg class="drawing" id="drawing" viewBox="0 0 1536 1024" fill="none"></svg>
+          <svg class="first-exposure" viewBox="0 0 1536 1024" fill="none">
+            <g class="flash-paths"></g>
+            <g class="sight">
+              <circle cx="315" cy="655" r="83" stroke-dasharray="5 11"/>
+              <path d="M217 655H413M315 557V753"/>
+              <circle cx="315" cy="655" r="36"/>
+            </g>
+          </svg>
+          <svg class="readings" viewBox="0 0 1536 1024" fill="none">
+            <g class="hairline">
+              <path d="M288 634v-7h8m39 0h8v7m0 41v7h-8m-39 0h-8v-7"/>
+              <path d="M315 636v-19m-19 38h-18m37 19v21m19-40h19" opacity=".65"/>
+              <rect x="1206" y="425" width="30" height="30"/>
+              <path d="M1221 417v44m-22-21h44" opacity=".6"/>
+              <path d="M775 874h-20m10-10v20M452 180h-20m10-10v20M1053 754h-20m10-10v20"/>
+            </g>
+            <g class="lead-lines">
+              <path d="M289 681 180 790H53M1236 455l93 69h117M477 307l63 70h36"/>
+              <path d="M365 367h18m-9-9v18M1357 698h18m-9-9v18"/>
+              <g class="pin"><circle cx="180" cy="790" r="5"/><circle cx="1329" cy="524" r="4"/><circle cx="476" cy="306" r="4"/></g>
+            </g>
+          </svg>
+          <span class="coord mono"><b>315</b> &nbsp;·&nbsp; <b>655</b></span>
+          <span class="figure-id mono">FIG. 01<br><i>FLIGHT</i></span>
+          <span class="glint glint-a"></span><span class="glint glint-b"></span>
+          <div class="aperture">
+            <div class="aperture-art">
+              <svg class="drawing" viewBox="0 0 1536 1024" fill="none"><use href="#flight-geometry"/></svg>
+              <div class="inside-photo"></div>
+            </div>
+          </div>
+        </div>
+        <div class="probe" hidden><i></i><i></i><i></i><i></i><span class="mono"></span></div>
+        <span class="drag-mark" hidden><svg viewBox="0 0 32 32" fill="none"><path d="M12 11l-5 5 5 5m8-10 5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </div>
+      <div class="hero-copy">
+        <div class="signature" lang="en"><span class="sig-line"></span><span>Lingjun Lin</span></div>
+        <h1 id="hero-title" aria-label="林令军"><span><svg viewBox="165 379 544 480" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+            <defs>
+              <mask id="pen-lin-1"><path pathLength="100" style="--at:71ms;--time:155ms" d="M151 623Q183 648 277 615L494 532Q445 517 419 480"/></mask>
+              <mask id="pen-lin-2"><path pathLength="100" style="--at:174ms;--time:149ms" d="M411 450Q424 490 410 603L393 789Q363 757 380 639"/></mask>
+              <mask id="pen-lin-3"><path pathLength="100" style="--at:235ms;--time:233ms" d="M446 573C384 596 336 723 320 745Q441 621 565 551L656 501L819 414"/></mask>
+              <mask id="pen-lin-4"><path pathLength="100" style="--at:383ms;--time:85ms" d="M667 500C613 498 597 466 578 390"/></mask>
+              <mask id="pen-lin-5"><path pathLength="100" style="--at:412ms;--time:198ms" d="M562 366C597 397 563 550 555 720L549 848Q523 814 527 695"/></mask>
+              <mask id="pen-lin-6"><path pathLength="100" style="--at:497ms;--time:100ms" d="M571 580C544 615 498 702 452 747L469 680"/></mask>
+              <mask id="pen-lin-7"><path pathLength="100" style="--at:548ms;--time:109ms" d="M474 670C511 646 644 683 711 720"/></mask>
+              <mask id="pen-lin-8"><path pathLength="100" style="--at:616ms;--time:69ms" d="M711 720Q615 697 738 594"/></mask>
+            </defs>
+            <g style="--trace:url(#pen-lin-1)">
+              <path d="M165 626Q165 622 174 623C205 634 263 611 308 598Q392 570 471 530Q436 515 419 481C444 512 465 515 486 519Q501 521 502 532Q504 539 491 542C410 568 335 603 243 628C286 617 351 592 398 572C330 597 260 633 192 638Q167 635 165 626Z"/>
+              <path d="M210 636C276 628 370 588 483 546C430 568 290 629 210 636Z M334 595L467 544L392 575Z"/>
+            </g>
+            <g style="--trace:url(#pen-lin-2)">
+              <path d="M407 479Q408 461 420 469Q439 477 430 530C421 610 410 680 404 772Q405 803 389 796C369 790 373 702 378 654Q376 723 386 756C391 687 395 632 405 552Q412 489 407 479Z M391 769Q393 686 411 538Q396 674 391 769Z M406 610L393 742L399 666Z"/>
+              <path d="M386 755L400 572L392 701Z M411 673Q399 754 399 787L404 772Z"/>
+            </g>
+            <g style="--trace:url(#pen-lin-3)">
+              <path d="M434 579C400 613 381 666 350 709C457 602 539 561 640 501L806 418L647 506C536 572 437 634 336 753Q325 765 315 748Q309 741 317 731C341 691 376 606 403 602Q416 582 434 579Z M339 697Q372 634 396 614Q369 644 339 697Z M362 709Q464 604 604 525C505 590 448 621 362 709Z"/>
+              <path d="M338 711Q355 674 396 612Q363 670 338 711Z M377 681Q505 569 654 498L568 546Q465 605 377 681Z"/>
+              <path d="M379 706Q477 610 657 504Q520 590 467 632Z M453 637Q605 527 759 440L690 480Z"/>
+            </g>
+            <g style="--trace:url(#pen-lin-4)">
+              <path d="M650 496Q658 501 651 509L634 516L642 505C606 487 592 454 584 403C599 475 620 488 650 496Z"/>
+            </g>
+            <g style="--trace:url(#pen-lin-5)">
+              <path d="M566 385L569 379L574 382Q585 378 589 409C593 458 581 504 568 660Q561 769 559 841C560 858 551 863 540 854C527 835 523 790 527 705Q525 783 542 817C545 759 553 675 556 600L568 444Q573 396 566 385Z M551 818Q555 724 574 478Q555 683 551 818Z M560 655Q570 553 576 540L561 687Z M557 781L565 655L559 762Z"/>
+              <path d="M550 631C556 528 569 435 567 419L554 601Z M547 722Q549 643 558 529L555 609Z M540 809L549 667L545 800Z M561 807L578 563L574 666Z"/>
+            </g>
+            <g style="--trace:url(#pen-lin-6)">
+              <path d="M554 596Q565 591 562 612C546 651 488 726 465 748Q454 761 445 743Q451 726 467 694L460 725C482 696 515 652 543 605Q546 599 554 596Z M461 738L539 626L497 690Z"/>
+              <path d="M469 718L539 609L521 643Z M479 734Q522 679 553 623Q527 677 479 734Z"/>
+            </g>
+            <g style="--trace:url(#pen-lin-7)">
+              <path d="M492 665C531 640 669 692 702 702Q720 714 713 723Q707 730 695 723C645 699 547 657 492 665Z M563 664Q637 678 689 710L652 693Z"/>
+              <path d="M512 657Q582 656 670 693Q585 660 512 657Z M546 665Q599 670 696 714L652 698Z"/>
+            </g>
+            <g style="--trace:url(#pen-lin-8)">
+              <path d="M701 715Q680 706 658 705Q654 659 729 601C675 648 640 690 701 715Z"/>
+            </g>
+          </svg></span><span><svg viewBox="709 379 285 480" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+            <defs>
+              <mask id="pen-ling-1"><path pathLength="100" style="--at:603ms;--time:151ms" d="M856 441Q830 518 703 670"/></mask>
+              <mask id="pen-ling-2"><path pathLength="100" style="--at:696ms;--time:116ms" d="M775 521C850 504 910 585 981 600L880 593"/></mask>
+              <mask id="pen-ling-3"><path pathLength="100" style="--at:766ms;--time:70ms" d="M810 577L849 617L812 638"/></mask>
+              <mask id="pen-ling-4"><path pathLength="100" style="--at:814ms;--time:111ms" d="M795 649Q765 694 820 666Q877 638 876 655Q872 675 812 730"/></mask>
+              <mask id="pen-ling-5"><path pathLength="100" style="--at:902ms;--time:67ms" d="M789 703Q836 721 872 760"/></mask>
+            </defs>
+            <g style="--trace:url(#pen-ling-1)">
+              <path d="M843 462L846 463L849 457Q861 461 854 476C827 532 760 626 718 666Q711 671 704 662L706 653C750 599 821 507 843 462Z M711 655Q784 571 841 475Q793 565 711 655Z M718 658L793 560L757 611Z"/>
+              <path d="M711 650Q779 549 835 481L771 567Z M715 668Q775 602 817 534Q773 606 715 668Z M707 656L831 492L784 563Z"/>
+            </g>
+            <g style="--trace:url(#pen-ling-2)">
+              <path d="M791 525C824 496 913 578 971 585Q986 587 986 601Q986 614 971 608Q945 597 895 594L942 593C883 566 820 511 791 525Z M835 528L932 581L902 563Z"/>
+              <path d="M840 528Q907 568 942 577L903 562Z"/>
+            </g>
+            <g style="--trace:url(#pen-ling-3)">
+              <path d="M816 593L819 587Q863 609 855 620Q852 629 842 623L827 629L837 619Q819 606 816 593Z"/>
+            </g>
+            <g style="--trace:url(#pen-ling-4)">
+              <path d="M791 662L790 671C808 669 854 636 876 643Q892 649 882 664Q869 685 827 721L821 717Q854 684 864 657C832 664 807 687 792 686Q775 684 778 672Z M785 678Q826 656 863 650L837 656Z M829 717L875 661Q851 696 829 717Z"/>
+              <path d="M827 716L872 665Q857 689 827 716Z M804 671Q855 645 867 645L835 655Z"/>
+            </g>
+            <g style="--trace:url(#pen-ling-5)">
+              <path d="M802 712Q803 706 828 717C851 726 868 739 865 749Q861 758 853 754C839 741 812 725 802 712Z"/>
+            </g>
+          </svg></span><span><svg viewBox="994 379 311 480" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+            <defs>
+              <mask id="pen-jun-1"><path pathLength="100" style="--at:799ms;--time:90ms" d="M1021 445Q1040 469 1007 581"/></mask>
+              <mask id="pen-jun-2"><path pathLength="100" style="--at:857ms;--time:132ms" d="M1018 518C1060 472 1222 429 1227 460Q1226 481 1081 556"/></mask>
+              <mask id="pen-jun-3"><path pathLength="100" style="--at:948ms;--time:84ms" d="M1024 583L1157 538Q1123 525 1098 495"/></mask>
+              <mask id="pen-jun-4"><path pathLength="100" style="--at:1000ms;--time:124ms" d="M1116 489C1095 527 1047 613 1053 637Q1058 662 1176 602"/></mask>
+              <mask id="pen-jun-5"><path pathLength="100" style="--at:1089ms;--time:89ms" d="M1175 598Q1064 688 940 765"/></mask>
+              <mask id="pen-jun-6"><path pathLength="100" style="--at:1152ms;--time:111ms" d="M934 765C1030 734 1206 651 1313 670"/></mask>
+              <mask id="pen-jun-7"><path pathLength="100" style="--at:1231ms;--time:75ms" d="M1312 670Q1179 671 1106 567"/></mask>
+              <mask id="pen-jun-8"><path pathLength="100" style="--at:1274ms;--time:154ms" d="M1114 566Q1134 576 1107 835Q1087 1038 1061 1121"/></mask>
+            </defs>
+            <g style="--trace:url(#pen-jun-1)">
+              <path d="M1026 459C1046 470 1031 504 1020 560Q1017 576 1003 558L1005 548Q1029 482 1026 459Z M1024 524L1014 566L1017 545Z"/>
+            </g>
+            <g style="--trace:url(#pen-jun-2)">
+              <path d="M1032 506C1051 480 1178 430 1224 449Q1245 458 1232 471Q1186 511 1097 544Q1169 501 1209 460Q1139 453 1032 506Z M1095 477Q1165 448 1218 455Q1169 452 1095 477Z M1137 522L1219 462L1187 488Z"/>
+              <path d="M1102 544L1219 468Q1184 503 1102 544Z M1155 509L1230 469Q1181 506 1155 509Z M1074 485Q1160 450 1210 455Q1139 451 1074 485Z"/>
+            </g>
+            <g style="--trace:url(#pen-jun-3)">
+              <path d="M1036 576Q1037 569 1047 567L1141 537Q1125 529 1106 508Q1141 531 1156 532Q1172 542 1151 548Q1119 555 1047 580Q1040 584 1036 576Z M1055 562L1126 539L1088 549Z"/>
+            </g>
+            <g style="--trace:url(#pen-jun-4)">
+              <path d="M1107 504Q1121 504 1112 521C1092 557 1066 609 1060 636Q1063 645 1152 604Q1166 605 1166 615Q1164 623 1143 628Q1080 658 1059 651Q1040 646 1048 620C1055 593 1094 518 1107 504Z M1053 641Q1060 602 1086 550L1064 605Z"/>
+              <path d="M1059 633Q1071 590 1113 518L1084 577Z M1047 636Q1042 610 1090 533L1063 586Z M1062 641Q1088 636 1142 611L1126 616Z"/>
+            </g>
+            <g style="--trace:url(#pen-jun-5)">
+              <path d="M1162 617Q1081 680 956 760Q1064 683 1151 615Z M1118 637Q1031 706 970 747L1041 696Z"/>
+            </g>
+            <g style="--trace:url(#pen-jun-6)">
+              <path d="M949 754C1059 708 1195 655 1281 655Q1303 655 1305 671Q1303 682 1282 677C1195 675 1045 739 963 767Q946 770 949 754Z M978 751C1054 718 1193 672 1268 667C1197 669 1052 715 978 751Z M988 755Q1115 703 1209 683Q1094 706 988 755Z M1103 704L1224 669L1165 688Z"/>
+              <path d="M956 751C1045 713 1168 667 1233 665Q1140 679 956 751Z M986 757L1156 699L1051 737Z M1067 721Q1199 674 1260 673L1211 682Z"/>
+            </g>
+            <g style="--trace:url(#pen-jun-7)">
+              <path d="M1291 672Q1209 687 1119 584C1182 652 1205 660 1290 656Z"/>
+            </g>
+            <g style="--trace:url(#pen-jun-8)">
+              <path d="M1114 586L1116 580Q1134 581 1132 620C1125 740 1102 967 1066 1108C1095 952 1106 743 1114 586Z M1084 1004Q1100 842 1116 654Q1095 860 1084 1004Z M1096 929L1119 677Q1112 809 1096 929Z M1090 964L1109 783L1102 867Z"/>
+              <path d="M1080 1005Q1097 765 1114 612Q1107 744 1080 1005Z M1085 968L1102 757L1093 889Z M1078 1058Q1105 861 1117 724Q1102 934 1078 1058Z M1098 907L1123 667L1115 779Z"/>
+            </g>
+          </svg></span><b>林令军</b></h1>
+        <p class="hero-role"><span>AI</span> 视频美学评测</p>
+        <p class="hero-intro">把构图、光影与运动，<span>拆成可复核的评测标准。</span></p>
+        <div class="hero-actions">
+          <a class="jump" href="#work"><span class="jump-icon"><svg class="icon diagonal"><use href="#i-arrow"/></svg></span><span>查看项目</span></a>
+          <a class="underlink" href="#profile">关于我<svg class="icon northeast"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <a href="#work" class="scroll-cue mono">
+          <span class="scroll-arrow"><svg class="icon south"><use href="#i-arrow"/></svg></span>
+          <span>Scroll<span class="wide-cue"> to explore</span></span>
+        </a>
+        <nav class="chapters" aria-label="章节跳转">
+          <span class="mono">01</span>
+          <div class="chapter-leds">
+            <a href="#home" aria-label="01 首页" aria-current="location"></a>
+            <a href="#work" aria-label="02 精选项目"></a>
+            <a href="#study" aria-label="03 逐帧手记"></a>
+            <a href="#profile" aria-label="04 个人经历"></a>
+            <a href="#contact" aria-label="05 联系我"></a>
+          </div>
+          <span class="mono">05</span>
+        </nav>
+        <button class="blueprint-button" type="button" aria-pressed="false" aria-controls="flight-stage" title="点击切换，左右拖动白鸽可对照细节">
+          <svg class="icon"><use href="#i-stack"/></svg>
+          <span><b>切换蓝图</b><small class="mono">Blueprint</small></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects light" id="work" aria-labelledby="projects-title" data-section="02">
+    <div class="cinema dark" aria-labelledby="films-title" role="region">
+      <div class="cinema-art" aria-hidden="true">
+        <div class="cinema-scene"><img src="assets/films/references.webp" width="1920" height="1080" loading="lazy" alt=""></div>
+      </div>
+      <div class="cinema-matte" aria-hidden="true"></div>
+      <div class="cinema-page wrap">
+        <div class="cinema-head">
+          <h2 id="projects-title"><span class="mono">02</span>精选项目</h2>
+          <i></i>
+          <h3 id="films-title">宣传片选集</h3>
+          <a href="#evaluations" class="cinema-jump">评测项目<svg class="icon south" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="cinema-bill">
+          <div class="cinema-caption" aria-live="polite" aria-atomic="true">
+            <div class="cinema-genre"><i></i><span>多参考生成 · 产品发布片</span></div>
+            <h4 class="cinema-name" lang="en">HappyWan</h4>
+            <p class="cinema-line">最多支持 70 个参考素材，含 50 张图、10 条视频和 10 条音频。</p>
+          </div>
+          <button type="button" class="cinema-play" aria-haspopup="dialog">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+            <b>播放全片</b><time class="mono">00:26</time>
+          </button>
+        </div>
+        <div class="cinema-deck">
+          <div class="cinema-rail">
+            <span class="cinema-count mono"><b>01</b> / 14</span>
+            <div class="cinema-rule" aria-hidden="true"><i></i></div>
+            <button class="film-index" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i>全部影片</button>
+            <div class="cinema-arrows">
+              <button type="button" data-film-step="-1" aria-label="上一部影片"><svg class="icon reverse"><use href="#i-arrow"/></svg></button>
+              <button type="button" data-film-step="1" aria-label="下一部影片"><svg class="icon"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="cinema-roll" role="group" aria-label="选片"></div>
+          <div class="cinema-credit"><span>我的职责<i></i>提示词设计、生成、选片与迭代</span><span>部分作品用于官网宣发及官方公众号案例展示</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap" id="evaluations">
+      <div class="project-head">
+        <div class="project-mast">
+          <h3 class="display">评测项目</h3>
+          <span class="project-edition mono">02 &nbsp;/&nbsp; Case studies</span>
+        </div>
+        <div class="project-view" role="group" aria-label="项目浏览方式">
+          <button type="button" aria-pressed="true" data-view="reel">
+            <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3v10m18-10v10M4.5 2h11v12h-11z"/></svg>画廊
+          </button>
+          <button type="button" aria-pressed="false" data-view="index">
+            <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3h3m2 0h13M1 8h3m2 0h13M1 13h3m2 0h13"/></svg>清单
+          </button>
+        </div>
+      </div>
+      <div class="projects-body">
+        <div class="work-copy">
+          <div class="work-list" id="work-list"></div>
+          <noscript><a class="underlink" href="output/pdf/lingjun-lin.pdf">阅读项目简历 PDF</a></noscript>
+        </div>
+        <figure class="plate" id="plate">
+          <a class="cover" href="#project/standards" aria-label="查看视频模型美学评测体系">
+            <div class="cover-stack"><img src="assets/art/monument.webp" width="1536" height="1024" alt="湖面上的石环和蓝色长绸" loading="lazy"></div>
+            <span class="plate-hit"><svg class="icon northeast"><use href="#i-arrow"/></svg></span>
+            <span class="plate-crop" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </a>
+          <figcaption>
+            <div class="plate-label"><span class="mono">01</span><b>专项建设与团队交付</b></div>
+            <small>概念配图</small>
+          </figcaption>
+          <div id="plate-caption" class="plate-caption">从零搭建电影、动漫与设计文字三个专项，构建 180+ 道评测题，围绕两个版本完成两轮评测。</div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="study dark" id="study" aria-labelledby="study-title" data-section="03">
+    <div class="wrap">
+      <div class="section-top">
+        <div class="kicker mono"><span>03</span> Frame notes</div>
+        <div class="section-rule"></div>
+        <span class="section-end mono">30 FPS</span>
+      </div>
+      <div class="study-heading">
+        <h2 id="study-title" class="display">逐帧手记</h2>
+        <div class="shot-list" role="group" aria-label="选择分析片段">
+          <button aria-pressed="true" data-shot="0"><span>01</span>动势</button>
+          <button aria-pressed="false" data-shot="1"><span>02</span>构图</button>
+          <button aria-pressed="false" data-shot="2"><span>03</span>转场</button>
+        </div>
+      </div>
+      <div class="study-grid">
+        <div class="viewer" id="viewer" role="group" aria-label="逐帧播放器">
+          <div class="screen">
+            <video id="frame-video" aria-label="白鸽的飞行轨迹" tabindex="-1" width="1536" height="656" poster="assets/reel/wing.webp" preload="none" playsinline muted disablepictureinpicture></video>
+            <canvas class="exact-frame" width="1152" height="492" aria-hidden="true" hidden></canvas>
+            <svg id="analysis-ink" viewBox="0 0 1536 656" aria-hidden="true" fill="none"></svg>
+            <button class="screen-play" aria-label="播放片段" type="button"></button>
+            <p class="video-message" hidden>动态片段暂时无法播放，当前展示关键帧。</p>
+          </div>
+          <div class="scrubber">
+            <div class="scrub-rule"></div>
+            <div class="scrub-ticks"></div>
+            <div class="frame-preview" aria-hidden="true"><i></i><span class="mono"></span></div>
+            <span class="scrub-marker"></span><span class="key-marker"></span>
+            <input id="scrub" class="frame-range" type="range" min="0" max="28" value="17" step="1" aria-label="逐帧查看">
+          </div>
+          <div class="controls">
+            <button type="button" id="play" class="play-clip" aria-label="播放片段" title="播放 / 暂停"><svg class="icon"><use href="#i-play"/></svg></button>
+            <button type="button" id="prev-frame" aria-label="上一帧" title="上一帧"><svg class="icon reverse"><use href="#i-next"/></svg></button>
+            <button type="button" id="next-frame" aria-label="下一帧" title="下一帧"><svg class="icon"><use href="#i-next"/></svg></button>
+            <output class="timecode mono" for="scrub" aria-live="off">00:18:01</output>
+            <div class="control-space"></div>
+            <button type="button" id="rate" class="play-rate" title="切换速度" aria-label="0.5× 播放速度，点击切换">0.5×</button>
+            <button type="button" id="guides" class="show-guides" aria-pressed="true" aria-label="分析线" title="切换分析线"><svg class="icon"><use href="#i-stack"/></svg><span>分析线</span></button>
+            <button type="button" id="expand" class="expand-frame" aria-label="放大画面" title="放大画面"><svg class="icon"><use href="#i-frame"/></svg></button>
+          </div>
+        </div>
+        <div class="study-note" aria-live="polite">
+          <span class="note-number mono">Note / 01</span>
+          <h3>看翼尖，还是看轨迹？</h3>
+          <p>把鸽子的头当作参照点。它向左飞，翅膀上下翻，残影把这两个方向叠成一条曲线。只截一帧，也能看出动作的来路。</p>
+          <div class="note-actions">
+            <button class="open-compare" aria-haspopup="dialog" type="button"><svg class="icon"><use href="#i-compare"/></svg>两帧对照</button>
+            <button class="reset-frame underlink" type="button">关键帧 <span class="mono">00:18:01</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="study-credit">
+        <span>个人拉片练习　/　画面选自鹰角网络《明日方舟》六周年庆典 PV</span>
+        <span class="key-help">拖动时间轴或使用 <kbd>←</kbd> <kbd>→</kbd> 逐帧查看</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="profile light" id="profile" aria-labelledby="profile-title" data-section="04">
+    <div class="wrap">
+      <div class="section-top">
+        <div class="kicker mono"><span>04</span> Profile</div>
+        <div class="section-rule"></div>
+        <a class="section-end pdf-link" href="output/pdf/lingjun-lin.pdf" download="林令军-AI视频美学评测.pdf">下载简历 <span class="mono">PDF</span><svg class="icon"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="profile-body">
+        <div class="bio">
+          <h2 class="display" id="profile-title">个人经历</h2>
+          <figure class="portrait">
+            <div><img src="assets/art/profile.webp" alt="林令军职业照" width="1060" height="1325" loading="lazy"></div>
+            <figcaption><strong>林令军</strong><i lang="en">Lingjun Lin</i></figcaption>
+          </figure>
+          <p>学画时，我会看光从哪里来。做视频评测后，我还会追着它看，下一帧的光落在哪里。</p>
+        </div>
+        <div class="history">
+          <article class="job">
+            <div class="job-label mono">01 &nbsp; / &nbsp; 工作项目</div>
+            <h3>HappyWan</h3>
+            <h4>AI 大模型美学评测</h4>
+            <p>从零搭建电影、动漫和设计文字三个专项，构建 180+ 道评测题，用 Python 脚本批量转换提示词表格。</p>
+            <p>负责多轮竞品评测，安排团队分工、试评校准和争议复判。把问题帧连同原视频交给算法团队，用同一套题验证版本变化。</p>
+            <a href="#project/standards" class="underlink project-link">查看专项评测<svg class="icon northeast"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="job">
+            <div class="job-label mono">02 &nbsp; / &nbsp; 实习</div>
+            <h3>生数科技</h3>
+            <h4>AI 数据运营助理</h4>
+            <p>参与 Vidu 系列的人像美学评测、图生视频同题盲评和视频描述数据建设。对接外包小组，组织争议样本复判，用脚本辅助标注质检。</p>
+            <a href="#project/portrait" class="underlink project-link">查看人像评测<svg class="icon northeast"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="job">
+            <div class="job-label mono">03 &nbsp; / &nbsp; 项目实践</div>
+            <h3>生成与选片</h3>
+            <h4>模型发版案例 · 宣传片</h4>
+            <p>负责提示词设计、生成、选片与迭代。项目团队产出约 200–300 条短片案例和 1 条长视频，入选案例用于官网、公众号和产品使用手册等场景。</p>
+            <p>开发提示词生成与筛选工具。对规则明确、重复度高的任务，结合 AI 初评和人工复核。</p>
+            <a href="#work" class="underlink films-link">观看宣传片选集<svg class="icon northeast" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="job education">
+            <div class="job-label mono">04 &nbsp; / &nbsp; 教育与艺术</div>
+            <h3>周口师范学院</h3>
+            <h4>绘画专业 · 本科</h4>
+            <ul>
+              <li><time>2026</time><span>《戏台》入选第三届全国大学生美展。</span></li>
+              <li><time>2025</time><span>《阳山》《关帝庙》获评第十六届中国高校美术作品展优秀作品。获评《中国视觉艺术年鉴》年度艺术家。</span></li>
+              <li><time>2024</time><span>《鼓楼》入选河南省第二十九届美术新人新作展。</span></li>
+            </ul>
+            <p>持有高级中学美术教师资格证。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact dark" id="contact" aria-labelledby="contact-title" data-section="05">
+    <div class="touch-art" aria-hidden="true">
+      <img alt="" src="assets/art/touch.webp" loading="lazy" width="1536" height="1024">
+      <svg viewBox="0 0 1536 1024" fill="none">
+        <circle cx="142" cy="549" r="108" stroke-dasharray="1 6"/>
+        <circle cx="142" cy="549" r="63"/>
+        <path d="M98 549h85M142 505v86M184 483l198-24 365-45 365-128M380 453v12M741 408l8 12"/>
+        <g class="joint-nodes"><circle cx="382" cy="459" r="28"/><circle cx="747" cy="414" r="49"/><circle cx="1112" cy="286" r="67"/></g>
+        <path class="contact-axis" d="M142 549H-275"/>
+      </svg>
+      <span class="touch-light"></span>
+    </div>
+    <svg class="contact-thread" aria-hidden="true" fill="none">
+      <path class="cable" pathLength="1"/>
+      <path class="pulse" pathLength="1"/>
+      <circle r="3"/>
+    </svg>
+    <div class="wrap">
+      <div class="section-top">
+        <div class="kicker mono"><span>05</span> Get in touch</div>
+        <div class="section-rule"></div>
+        <a class="section-end top-link mono" href="#home">Back to top<svg class="icon north"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="contact-body">
+        <h2 class="display" id="contact-title">联系我<span>。</span></h2>
+        <p>聊聊视频生成、模型评测，或一个好镜头。</p>
+        <div class="contact-links">
+          <div><a href="mailto:0323df0323@gmail.com">0323df0323@gmail.com</a><button type="button" data-copy="email" aria-label="复制邮箱" title="复制邮箱"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+          <div><a href="tel:17763358672">177 6335 8672</a><button type="button" data-copy="phone" aria-label="复制电话" title="复制电话"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+        </div>
+      </div>
+      <footer>
+        <a href="#home" class="identity" aria-label="LLJ 林令军，回到首页"><svg class="badge" aria-hidden="true"><use href="#i-mark"/></svg><span>LLJ</span></a>
+        <span>林令军　/　AI 视频美学评测</span>
+        <a class="pdf-link" href="output/pdf/lingjun-lin.pdf" download="林令军-AI视频美学评测.pdf">下载简历 <span class="mono">PDF</span><svg class="icon"><use href="#i-down"/></svg></a>
+      </footer>
+    </div>
+  </section>
+</main>
+<dialog id="film-room" aria-labelledby="room-title">
+  <div class="room-bar">
+    <div class="room-identity"><span class="mono"></span><h2 id="room-title">全部影片</h2></div>
+    <button class="film-index" type="button"><i aria-hidden="true"></i>全部影片</button>
+    <button class="room-close" type="button" aria-label="关闭放映厅" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="room-library" hidden>
+    <div class="library-head"><h3>宣传片选集</h3><p>提示词设计、生成、选片与迭代<br>部分作品用于官网宣发及官方公众号案例展示</p></div>
+    <div class="library-grid"></div>
+  </div>
+  <div class="room-screen" tabindex="-1" hidden>
+    <div class="room-lens">
+      <video id="film" preload="none" playsinline disablepictureinpicture></video>
+      <button type="button" class="room-center" aria-label="播放"><svg class="icon"><use href="#i-play"/></svg></button>
+      <div class="room-error" role="status" hidden>影片暂时无法播放。<button type="button">重试</button></div>
+    </div>
+    <div class="room-panel">
+      <div class="room-seek">
+        <div class="room-line"><i></i></div>
+        <div class="room-proof" aria-hidden="true"><div></div><time class="mono"></time></div>
+        <input type="range" min="0" max="1000" step="1" value="0" aria-label="影片进度">
+      </div>
+      <div class="room-tools">
+        <button class="room-toggle" type="button" aria-label="播放"><svg class="icon"><use href="#i-play"/></svg></button>
+        <output class="room-time mono"></output>
+        <div class="room-pair">
+          <button type="button" data-film-step="-1" aria-label="播放上一部"><svg class="icon reverse"><use href="#i-next"/></svg><span>上一部</span></button>
+          <button type="button" data-film-step="1" aria-label="播放下一部"><span>下一部</span><svg class="icon"><use href="#i-next"/></svg></button>
+        </div>
+        <button class="room-audio" type="button" aria-label="静音">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9H6L11 4V20L6 15H2Z"/><path class="waves" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/><path class="quiet" d="M16 10L21 15 M16 15L21 10"/></svg>
+        </button>
+        <span class="room-silent" hidden>无声</span>
+        <button class="room-expand" type="button" aria-label="全屏"><svg class="icon"><use href="#i-frame"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="case-dialog" id="case-dialog" aria-labelledby="case-title">
+  <div class="detail-bar">
+    <span class="detail-index mono"></span><span class="detail-label"></span>
+    <div class="case-switch">
+      <button type="button" class="step-previous" title="上一个项目" aria-label="上一个项目"><svg class="icon reverse"><use href="#i-arrow"/></svg></button>
+      <button type="button" class="step-next" title="下一个项目" aria-label="下一个项目"><svg class="icon"><use href="#i-arrow"/></svg></button>
+    </div>
+    <button class="close-case" type="button" aria-label="关闭项目详情"><span>关闭</span><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="reader-progress" aria-hidden="true"></div>
+  </div>
+  <div class="detail-scroll" tabindex="0">
+    <article class="detail-content"></article>
+    <div class="case-nav"><button class="case-prev" type="button"><svg class="icon reverse"><use href="#i-arrow"/></svg>上一个项目</button><button class="case-next" type="button">下一个项目<svg class="icon"><use href="#i-arrow"/></svg></button></div>
+  </div>
+</dialog>
+<dialog class="compare-dialog dark" id="compare-dialog" aria-labelledby="compare-title">
+  <div class="compare-bar">
+    <span class="compare-serial mono"></span>
+    <span class="compare-category"></span>
+    <button class="compare-close" type="button" aria-label="关闭两帧对照"><span>关闭</span><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="compare-content">
+    <div class="compare-heading">
+      <h2 id="compare-title"></h2>
+      <div class="compare-options">
+        <div role="group" aria-label="两帧排列方式">
+          <button type="button" data-mode="pair" aria-pressed="true">并看</button>
+          <button type="button" data-mode="wipe" aria-pressed="false">滑动对照</button>
+        </div>
+        <button class="compare-line" aria-pressed="true" type="button"><svg class="icon"><use href="#i-stack"/></svg>分析线</button>
+      </div>
+    </div>
+    <div class="compare-stage marked">
+      <figure class="frame-a">
+        <div class="compare-image"><img width="1920" height="820" alt=""><svg fill="none" viewBox="0 0 1536 656" aria-hidden="true"></svg></div>
+        <figcaption><span class="mono"></span><span></span></figcaption>
+      </figure>
+      <figure class="frame-b">
+        <div class="compare-image"><img width="1920" height="820" alt=""><svg fill="none" viewBox="0 0 1536 656" aria-hidden="true"></svg></div>
+        <figcaption><span class="mono"></span><span></span></figcaption>
+      </figure>
+      <div class="compare-slider" hidden>
+        <div class="divider"><span><svg class="icon reverse"><use href="#i-arrow"/></svg><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+        <input type="range" aria-label="移动前后帧分界线" min="0" max="100" value="50" step="1">
+      </div>
+    </div>
+    <div class="compare-description">
+      <span class="compare-delta mono"></span>
+      <p></p>
+    </div>
+    <div class="compare-seek">
+      <button type="button" class="underlink"><svg class="icon reverse"><use href="#i-arrow"/></svg>回到 A 帧</button>
+      <button type="button" class="underlink">回到 B 帧<svg class="icon"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+</body></html>

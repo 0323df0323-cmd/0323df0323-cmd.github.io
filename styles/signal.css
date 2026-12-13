@@ -1,0 +1,44 @@
+/* The wire stays behind the actual contact links. Its only hit target is the
+   existing copy action. The original SVG remains the no-canvas fallback. */
+.contact .signal-ribbon {
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  user-select:none;
+}
+.contact.signal-live .contact-thread .cable,
+.contact.signal-live .contact-thread .pulse { visibility:hidden }
+.contact.signal-live .contact-thread circle { opacity:.8 }
+.contact.signal-live .contact-axis { opacity:.18 }
+.contact.signal-live .touch-art .joint-nodes { stroke:#a4c7ff; opacity:1 }
+.contact.signal-live .touch-light {
+  box-shadow:0 0 8px 3px #659aff, 0 0 21px 7px #4778ff70, 0 0 48px 14px #214fe33d;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .contact .contact-axis {
+    transition:stroke-dashoffset 1.4s var(--ease), opacity .42s var(--soft);
+  }
+  .contact .touch-art .joint-nodes { transition:stroke .46s, opacity .46s }
+  .contact.signal-near .touch-light {
+    animation:finger-signal 5.6s ease-in-out infinite;
+    transition:box-shadow .28s, scale .32s;
+  }
+}
+@keyframes finger-signal {
+  0%,100% { opacity:.84 }
+  48% { opacity:1 }
+}
+/* Keep the confirmation off the second contact row and the footer actions. */
+main:has(.contact.signal-near) ~ .toast {
+  bottom:clamp(102px,13vh,158px);
+  padding:10px 18px;
+}
+@media (max-height:760px), (max-width:680px) {
+  main:has(.contact.signal-near) ~ .toast {
+    top:calc(var(--nav) + 44px);
+    bottom:auto;
+    padding:9px 13px;
+    font-size:13px;
+  }
+}
+@media print { .contact .signal-ribbon { display:none } }

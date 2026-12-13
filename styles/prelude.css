@@ -1,0 +1,65 @@
+/* Pre-roll. The baseline sits on the physical centre of the viewport. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  .first-light body::after {
+    content:"";position:fixed;inset:0;z-index:300;background:#06080c;pointer-events:none
+  }
+  .first-light body > :is(main,.site-nav) {opacity:0}
+  .first-light :is(.hero,.site-nav) * {animation-play-state:paused!important}
+  .first-light #prelude {background:radial-gradient(circle 61vmax at 52% 50%,#0b101c,#080b12 58%,#050609)}
+  html.first-light #prelude[hidden] {display:block!important;pointer-events:none}
+  html.first-light #prelude[hidden]::before {
+    content:"";position:absolute;inset:50% 0 auto;height:1px;background:#819ee632
+  }
+  html.first-light #prelude[hidden] .prelude-number {left:var(--rim)}
+  html.first-light #prelude[hidden] .skip-prelude {visibility:hidden}
+  #prelude {
+    --rim:clamp(24px,4.54vw,156px);--edge-y:clamp(22px,5.45svh,92px);
+    position:fixed;inset:0;z-index:301;overflow:hidden;isolation:isolate;
+    color:#f6f7ff;user-select:none;cursor:pointer;contain:strict;
+    font:400 clamp(10px,.76vw,14px)/1 var(--mono);letter-spacing:.085em;
+    -webkit-tap-highlight-color:transparent
+  }
+  #prelude.unsealing {pointer-events:none}
+  /* While the slit exposes the source film, defer the large filtered
+     duplicate and its reticle. The live hit area stays available. */
+  .opening-seam .hero-stage::before,
+  .opening-seam .hero.has-negative :is(.orbits,.dove,.flight-object > svg) {visibility:hidden}
+  #prelude canvas,.prelude-type {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .prelude-sign,.prelude-time,.prelude-number,.prelude-caption,.skip-prelude {
+    position:absolute;display:flex;align-items:center
+  }
+  .prelude-sign,.prelude-caption {left:var(--rim)}
+  .prelude-time,.skip-prelude {right:var(--rim)}
+  .prelude-sign,.prelude-time {top:max(var(--edge-y),env(safe-area-inset-top))}
+  .prelude-sign {gap:clamp(10px,1.1vw,19px);transform:translateY(-30%)}
+  .prelude-sign svg {width:clamp(31px,2.9vw,60px);height:auto;aspect-ratio:80/51}
+  .prelude-sign i {font:italic clamp(23px,2.08vw,46px)/1 var(--serif);letter-spacing:-.023em}
+  .prelude-time {gap:12px;white-space:nowrap;letter-spacing:.08em;color:#c6d0eb}
+  .prelude-time i {height:6px;width:6px;box-shadow:0 0 9px #3d79ff;background:#7ba0ff;transform:rotate(45deg)}
+  .prelude-number {
+    --size:clamp(64px,min(9.2vw,16vh),210px);
+    top:calc(50% + clamp(16px,2.7svh,36px));left:0;align-items:flex-start;
+    font:italic 400 var(--size)/.94 var(--serif);letter-spacing:.003em;
+    font-variant-numeric:lining-nums;will-change:transform
+  }
+  .prelude-number b {font-weight:400}
+  .prelude-number i {font:400 .203em/1 var(--mono);margin:.5em 0 0 .94em;letter-spacing:0;color:#a7beff}
+  .prelude-caption,.skip-prelude {bottom:max(var(--edge-y),env(safe-area-inset-bottom))}
+  .prelude-caption {color:#c6d0eb;column-gap:1.03em;letter-spacing:.146em}
+  .prelude-caption span {color:#61708d}
+  .prelude-caption i {height:10px;width:16px;transform:skew(-29deg);background:repeating-linear-gradient(90deg,#7698ff 0 1px,transparent 1px 4px)}
+  .skip-prelude {gap:11px;min-height:44px;font:500 clamp(12px,.88vw,17px)/1 var(--sans);letter-spacing:.1em;transform:translateY(calc(22px - .5em));color:#ced5e6}
+  .skip-prelude .icon {width:1.64em;height:1.64em;transition:transform .3s var(--ease)}
+  .skip-prelude:hover {color:white}
+  .skip-prelude:hover .icon {transform:translateX(5px)}
+  @media(max-width:620px) {
+    #prelude {--rim:6.1vw;--edge-y:5.2svh}
+    .prelude-number {--size:min(17.9vw,14.2svh)}
+    .prelude-caption {column-gap:.76em}
+  }
+  @media(max-height:480px) {
+    #prelude {--edge-y:8svh}
+    .prelude-number {--size:14.2svh;top:calc(50% + 13px)}
+  }
+}
+@media(prefers-reduced-motion:reduce),print {#prelude{display:none!important}}
